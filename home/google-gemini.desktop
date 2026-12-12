@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Google Gemini
+Comment=Open the Gemini web app
+Exec=/home/taylor/.nix-profile/bin/chromium --app=https://gemini.google.com/app
+Icon=/home/taylor/.local/share/icons/google-gemini.png
+Terminal=false
+Categories=Network;Office;
+Keywords=AI;Chat;Assistant;

@@ -8,6 +8,11 @@
   xdg.configFile."nyxt/config.lisp".source = ./nyxt.lisp;
   xdg.configFile."nyxt/page-keys.js".source = ./nyxt-page-keys.js;
   xdg.configFile."nyxt/karakeep.lisp".source = ./nyxt-karakeep.lisp;
+  xdg.dataFile."applications/google-gemini.desktop".source = ./google-gemini.desktop;
+  xdg.dataFile."icons/google-gemini.png".source = pkgs.fetchurl {
+    url = "https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png";
+    hash = "sha256-Xnz+yqU/T2WjE/6JsPOJVIEmVEp4+thIlRDHCuZBpKE=";
+  };
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
