@@ -84,9 +84,9 @@
     # background updates take effect. Supply Nix's loader and libraries without
     # modifying either the upstream binary or its installer-managed launcher.
     (pkgs.writeShellScriptBin "claude" ''
-      exec agent-session ${pkgs.stdenv.cc.bintools.dynamicLinker} \
+      exec ${pkgs.python3}/bin/python3 -I ${./agent-launch.py} claude agent-session ${pkgs.stdenv.cc.bintools.dynamicLinker} \
         --library-path ${lib.makeLibraryPath [ pkgs.glibc pkgs.stdenv.cc.cc.lib ]} \
-        "${config.home.homeDirectory}/.local/bin/claude" "$@"
+        "${config.home.homeDirectory}/.local/bin/claude" -- "$@"
     '')
     chromium
     agent-browser
@@ -116,6 +116,9 @@
       text = ''exec ${pkgs.python3}/bin/python3 ${./nyxt-karakeep.py} "$@"'';
     })
     chatgpt
+    (pkgs.writeShellScriptBin "agy" ''
+      exec ${pkgs.python3}/bin/python3 -I ${./agent-launch.py} agy agent-session ${lib.getExe pkgs.antigravity-cli} -- "$@"
+    '')
     gossip
     buzz-cli
     nix-channel.packages.${pkgs.stdenv.hostPlatform.system}.buzz-desktop
